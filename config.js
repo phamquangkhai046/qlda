@@ -1,17 +1,15 @@
 // ===== CẤU HÌNH APP QLDA =====
-// Dán mã từ Firebase và Google Cloud vào đây theo HƯỚNG DẪN (mục 2 và 3).
-// Để trống thì app vẫn chạy, nhưng chỉ lưu dữ liệu trên thiết bị đang dùng (không đồng bộ).
+// Mã Firebase của dự án qlda-4b186. Khung chọn Google Drive (googleApiKey, googleClientId) chưa bật.
 window.APP_CONFIG = {
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyDGk8wnMKtn56mJzhNL5lJIjR5ROX3OjXg",
+    authDomain: "qlda-4b186.firebaseapp.com",
+    projectId: "qlda-4b186",
+    storageBucket: "qlda-4b186.firebasestorage.app",
+    messagingSenderId: "868515505324",
+    appId: "1:868515505324:web:ad11fed6e9cadab431ab09"
   },
-  // Khung chọn tệp Google Drive (không bắt buộc)
-  googleApiKey: "",     // Khóa API (API key)
-  googleClientId: "",   // OAuth Client ID, dạng ...apps.googleusercontent.com
-  googleAppId: ""       // Số dự án (Project number), chỉ gồm chữ số
+  googleApiKey: "",
+  googleClientId: "",
+  googleAppId: "868515505324"
 };
