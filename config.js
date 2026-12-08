@@ -1,5 +1,5 @@
 // ===== CẤU HÌNH APP QLDA =====
-// Mã Firebase của dự án qlda-4b186. Khung chọn Google Drive (googleApiKey, googleClientId) chưa bật.
+// Mã Firebase và khung chọn Google Drive của dự án qlda-4b186.
 window.APP_CONFIG = {
   firebase: {
     apiKey: "AIzaSyDGk8wnMKtn56mJzhNL5lJIjR5ROX3OjXg",
@@ -9,7 +9,7 @@ window.APP_CONFIG = {
     messagingSenderId: "868515505324",
     appId: "1:868515505324:web:ad11fed6e9cadab431ab09"
   },
-  googleApiKey: "",
-  googleClientId: "",
+  googleApiKey: "AIzaSyBVSr2PCkP42yxfuEYPFto8e_BdRSeFIcY",
+  googleClientId: "868515505324-m6oi35s2c062e5eshhg6gfcp1c26ce5j.apps.googleusercontent.com",
   googleAppId: "868515505324"
 };
