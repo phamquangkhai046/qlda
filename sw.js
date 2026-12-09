@@ -1,5 +1,5 @@
 // Bộ nhớ đệm để app mở được khi mất mạng. Đổi số phiên bản mỗi lần cập nhật app.
-const V = 'qlda-v5';
+const V = 'qlda-v6';
 const SHELL = ['./', './index.html', './app.js', './store.js', './config.js', './template.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs|cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com)\//;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting() });
