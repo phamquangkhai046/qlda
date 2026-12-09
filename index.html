@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Phòng kế hoạch công trường: nền đá xám, đen, đỏ gạch; thanh dự án tối bên trái */
 :root{color-scheme:light dark;--bg:light-dark(#ecebe7,#151412);--pn:light-dark(#fff,#211f1c);--sf:light-dark(#f5f4f1,#1a1916);--ink:light-dark(#171512,#eeebe6);--mu:light-dark(#6b655e,#a39c93);--ln:light-dark(#dcd8d1,#36322d);--ac:#c8371e;--ac2:light-dark(#c8371e,#ef6a4f);--ok:light-dark(#2f7d4f,#6cc493);--wa:light-dark(#9a6a00,#e3b341);--bl:light-dark(#1f5fbf,#7aa7ff);--sd:#23211e;--sdi:#d6d1c9}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -18,6 +19,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pr
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:38px;border-radius:7px;border:1px solid var(--ln);background:var(--pn);padding:0 12px;white-space:nowrap}
 button:hover{border-color:var(--mu)}
+a.btn{display:inline-flex;align-items:center;min-height:38px;border-radius:7px;border:1px solid var(--ln);background:var(--pn);padding:0 12px;white-space:nowrap;color:inherit;text-decoration:none}a.btn.sm{min-height:30px;padding:0 9px;font-size:13px}
+#fabMic{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--ac,#c9351f);color:#fff;border:0;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:40}#fabMic:hover{filter:brightness(1.1)}
+#ov:not([hidden])~#fabMic{display:none}
+#main::after{content:"";display:block;height:72px}
 .pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
 .ghost{background:transparent;border-color:transparent}
 .sm{min-height:30px;padding:0 9px;font-size:13px}
@@ -31,6 +36,8 @@ a{color:var(--bl)}
 .t-red{background:#fbe3de;color:#7a1d0e;border-color:#f3c2b8}.t-grn{background:#e2f1e6;color:#1e5233;border-color:#bfe0c9}.t-yel{background:#fbefd5;color:#6a4700;border-color:#f0d9a3}.t-blu{background:#e1ebfb;color:#173f80;border-color:#bcd0f2}.t-gry{background:#ecebe8;color:#4a4641;border-color:#d8d5cf}
 @media (prefers-color-scheme:dark){.t-red{background:#4a1a12;color:#ffc9bd;border-color:#6b2a1e}.t-grn{background:#173523;color:#bfe9cd;border-color:#245236}.t-yel{background:#3d2e0b;color:#f6dc9c;border-color:#5c4612}.t-blu{background:#162a4d;color:#c4d6ff;border-color:#243f70}.t-gry{background:#2c2925;color:#d6d1c9;border-color:#3d3933}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* khung */
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
 .top{grid-column:1/-1;background:var(--ac);color:#fff;display:flex;align-items:center;gap:6px;padding:0 10px;padding-top:env(safe-area-inset-top);min-height:48px}
 .top .brand{font-weight:700;font-size:16px;margin-right:10px;display:flex;align-items:center;gap:8px}
@@ -53,6 +60,8 @@ a{color:var(--bl)}
 .main{overflow-y:auto;padding:14px clamp(10px,2vw,22px) 80px}
 #sync{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 @media(max-width:860px){.app{grid-template-columns:1fr}.side{position:fixed;z-index:20;top:0;bottom:0;left:0;width:min(300px,84vw);transform:translateX(-100%);transition:transform .2s;padding-top:calc(14px + env(safe-area-inset-top))}.side.open{transform:none;box-shadow:0 0 0 100vmax rgb(0 0 0/.45)}#menuBtn{display:block}.top .brand span{display:none}#sync{display:none}}
+
+/* nội dung */
 .ph{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
 .ph h1{font-size:clamp(20px,3vw,26px);line-height:1.15;margin:0;flex:1 1 300px}
 .ph .acts{display:flex;gap:6px;flex-wrap:wrap}
@@ -116,6 +125,8 @@ tfoot td{font-weight:600;border-top:2px solid var(--ink)}
 .cal .c{display:block;padding:1px 4px;border-radius:3px;margin-top:2px;background:var(--sf);border-left:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.cal .d{min-height:58px}.cal .c{font-size:10px}}
 @media(max-width:640px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:15px}.kpi>div{padding:10px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:2px 6px;padding-inline-start:9.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;color:var(--mu);font-size:12px}.stack td:empty{display:none}.stack tfoot td{border:0}}
+
+/* hộp thoại */
 .ov{position:fixed;inset:0;background:rgb(0 0 0/.5);display:flex;align-items:flex-start;justify-content:center;padding:max(3vh,env(safe-area-inset-top)) 10px 40px;overflow:auto;z-index:30}
 .ov[hidden]{display:none}
 .dlg{background:var(--pn);border-radius:12px;width:min(760px,100%);padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
@@ -155,34 +166,36 @@ tfoot td{font-weight:600;border-top:2px solid var(--ink)}
 </head>
 <body>
 <div class="login" id="login" hidden>
-<form class="box" id="loginForm">
-<img class="logo" src="icon-192.png" alt="">
-<h1>QLDA – Quản lý dự án</h1>
-<p class="mu" style="margin:0">Đăng nhập để dữ liệu đồng bộ giữa máy tính và điện thoại.</p>
-<button type="button" class="gbtn" id="gLogin"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Đăng nhập bằng Google</button>
-<div class="or">hoặc dùng email và mật khẩu</div>
-<input type="email" id="lEmail" placeholder="email@gmail.com" autocomplete="email">
-<input type="password" id="lPass" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password">
-<div style="display:flex;gap:8px"><button class="pri" style="flex:1">Đăng nhập</button><button type="button" id="lSignup" style="flex:1">Tạo tài khoản</button></div>
-<button type="button" class="ghost sm" id="lReset">Quên mật khẩu</button>
-<div id="err"></div>
-<button type="button" class="ghost sm" id="lLocal">Dùng không đăng nhập (chỉ lưu trên thiết bị này)</button>
-</form>
+ <form class="box" id="loginForm">
+  <img class="logo" src="icon-192.png" alt="">
+  <h1>QLDA – Quản lý dự án</h1>
+  <p class="mu" style="margin:0">Đăng nhập để dữ liệu đồng bộ giữa máy tính và điện thoại.</p>
+  <button type="button" class="gbtn" id="gLogin"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Đăng nhập bằng Google</button>
+  <div class="or">hoặc dùng email và mật khẩu</div>
+  <input type="email" id="lEmail" placeholder="email@gmail.com" autocomplete="email">
+  <input type="password" id="lPass" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password">
+  <div style="display:flex;gap:8px"><button class="pri" style="flex:1">Đăng nhập</button><button type="button" id="lSignup" style="flex:1">Tạo tài khoản</button></div>
+  <button type="button" class="ghost sm" id="lReset">Quên mật khẩu</button>
+  <div id="err"></div>
+  <button type="button" class="ghost sm" id="lLocal">Dùng không đăng nhập (chỉ lưu trên thiết bị này)</button>
+ </form>
 </div>
+
 <div class="app">
-<header class="top">
-<button class="ib" id="menuBtn" aria-label="Danh sách dự án">☰</button>
-<button class="ib" id="backBtn" aria-label="Quay lại" title="Quay lại" hidden>←</button>
-<div class="brand"><img src="icon-192.png" alt="" width="26" height="26" style="border-radius:6px;border:1px solid rgb(255 255 255/.4)"><span>QLDA</span></div>
-<nav id="topnav"></nav>
-<span id="sync">Đang tải…</span>
-</header>
-<aside class="side" id="side"></aside>
-<main class="main" id="main"><p class="mu">Đang tải dữ liệu…</p></main>
+ <header class="top">
+  <button class="ib" id="menuBtn" aria-label="Danh sách dự án">☰</button>
+  <button class="ib" id="backBtn" aria-label="Quay lại" title="Quay lại" hidden>←</button>
+  <div class="brand"><img src="icon-192.png" alt="" width="26" height="26" style="border-radius:6px;border:1px solid rgb(255 255 255/.4)"><span>QLDA</span></div>
+  <nav id="topnav"></nav>
+  <span id="sync">Đang tải…</span>
+ </header>
+ <aside class="side" id="side"></aside>
+ <main class="main" id="main"><p class="mu">Đang tải dữ liệu…</p></main>
 </div>
 <div class="ov" id="ov" hidden><form class="dlg" id="fm" novalidate></form></div>
 <div id="toast" role="status"></div>
 <input type="file" id="fileIn" accept=".xlsx,.xls" hidden>
+
 <script src="config.js"></script>
 <script src="store.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
