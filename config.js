@@ -11,5 +11,13 @@ window.APP_CONFIG = {
   },
   googleApiKey: "AIzaSyBVSr2PCkP42yxfuEYPFto8e_BdRSeFIcY",
   googleClientId: "868515505324-m6oi35s2c062e5eshhg6gfcp1c26ce5j.apps.googleusercontent.com",
-  googleAppId: "868515505324"
+  googleAppId: "868515505324",
+  // Hỏi đáp Gemini (Firebase AI Logic) – xem HUONG-DAN.md.
+  // appCheckKey: khóa trang (site key) reCAPTCHA, KHÔNG phải khóa bí mật. Để trống thì chưa dùng App Check.
+  // appCheckProvider: "enterprise" (reCAPTCHA Enterprise, khuyến nghị) hoặc "v3" (reCAPTCHA v3).
+  ai: {
+    appCheckKey: "",
+    appCheckProvider: "enterprise",
+    models: ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+  }
 };
